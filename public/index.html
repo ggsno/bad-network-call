@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>bad-network-call</title>
+  <style>
+    body { margin: 0; font: 14px system-ui, sans-serif; background: #111; color: #eee; }
+    .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; }
+    video { width: 100%; background: #000; border-radius: 8px; aspect-ratio: 4 / 3; }
+    pre { margin: 0 8px 8px; padding: 8px; background: #222; border-radius: 8px; white-space: pre-wrap; }
+    @media (max-width: 600px) { .videos { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="videos">
+    <video id="remote" autoplay playsinline></video>
+    <video id="local" autoplay playsinline muted></video>
+  </div>
+  <pre id="info"></pre>
+  <script src="client.js" type="module"></script>
+</body>
+</html>

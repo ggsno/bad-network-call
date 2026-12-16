@@ -1,0 +1,20 @@
+{
+  "name": "bad-network-call",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.mjs",
+    "bench": "node bench/run.mjs",
+    "report": "node bench/report.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "^1.66.0",
+    "ws": "^8.23.2"
+  }
+}
