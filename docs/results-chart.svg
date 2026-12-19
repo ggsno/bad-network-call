@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 356" width="800" height="356" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">
+<rect width="800" height="356" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" fill="#191919" text-anchor="start" font-weight="600">① 손실 환경: 오디오 RED가 소리 끊김을 줄였다</text>
+<text x="16" y="44" font-size="12" fill="#666666" text-anchor="start">손실을 메우려고 지어낸 소리의 비율 · 낮을수록 좋음</text>
+<line x1="50" x2="366" y1="268" y2="268" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44" y="272" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="50" x2="366" y1="230" y2="230" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44" y="234" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="50" x2="366" y1="192" y2="192" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44" y="196" font-size="11" fill="#666666" text-anchor="end">2</text>
+<line x1="50" x2="366" y1="154" y2="154" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44" y="158" font-size="11" fill="#666666" text-anchor="end">3</text>
+<line x1="50" x2="366" y1="116" y2="116" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44" y="120" font-size="11" fill="#666666" text-anchor="end">4</text>
+<line x1="50" x2="366" y1="78" y2="78" stroke="#e6e6e6" stroke-width="1"/>
+<text x="44" y="82" font-size="11" fill="#666666" text-anchor="end">5</text>
+<text x="16" y="64" font-size="11" fill="#666666" text-anchor="start">오디오 은닉 %</text>
+<path d="M111.5,268 V107.49849271930995 Q111.5,103.49849271930995 115.5,103.49849271930995 H131.5 Q135.5,103.49849271930995 135.5,107.49849271930995 V268 Z" fill="#9c9c9c"/>
+<line x1="123.5" x2="123.5" y1="82.42200299697134" y2="124.57498244164859" stroke="#444444" stroke-width="1"/>
+<line x1="119.5" x2="127.5" y1="82.42200299697134" y2="82.42200299697134" stroke="#444444" stroke-width="1"/>
+<text x="123.5" y="76.42200299697134" font-size="11" fill="#191919" text-anchor="middle">4.33</text>
+<path d="M137.5,268 V263.97852921168464 Q137.5,259.97852921168464 141.5,259.97852921168464 H157.5 Q161.5,259.97852921168464 161.5,263.97852921168464 V268 Z" fill="#257de0"/>
+<line x1="149.5" x2="149.5" y1="255.67746400129934" y2="264.27959442207" stroke="#444444" stroke-width="1"/>
+<line x1="145.5" x2="153.5" y1="255.67746400129934" y2="255.67746400129934" stroke="#444444" stroke-width="1"/>
+<text x="149.5" y="249.67746400129934" font-size="11" fill="#191919" text-anchor="middle">0.21</text>
+<text x="136.5" y="286" font-size="12" fill="#191919" text-anchor="middle">lossy5</text>
+<text x="136.5" y="300" font-size="12" fill="#666666" text-anchor="middle">손실 5%</text>
+<path d="M264.5,268 V232.708 Q264.5,228.708 268.5,228.708 H284.5 Q288.5,228.708 288.5,232.708 V268 Z" fill="#9c9c9c"/>
+<line x1="276.5" x2="276.5" y1="214.76392141604344" y2="242.65207858395655" stroke="#444444" stroke-width="1"/>
+<line x1="272.5" x2="280.5" y1="214.76392141604344" y2="214.76392141604344" stroke="#444444" stroke-width="1"/>
+<text x="276.5" y="208.76392141604344" font-size="11" fill="#191919" text-anchor="middle">1.03</text>
+<path d="M290.5,268 V262.26304235027345 Q290.5,258.26304235027345 294.5,258.26304235027345 H310.5 Q314.5,258.26304235027345 314.5,262.26304235027345 V268 Z" fill="#257de0"/>
+<line x1="302.5" x2="302.5" y1="248.25185215756215" y2="268" stroke="#444444" stroke-width="1"/>
+<line x1="298.5" x2="306.5" y1="248.25185215756215" y2="248.25185215756215" stroke="#444444" stroke-width="1"/>
+<text x="302.5" y="242.25185215756215" font-size="11" fill="#191919" text-anchor="middle">0.26</text>
+<text x="289.5" y="286" font-size="12" fill="#191919" text-anchor="middle">mobile3g</text>
+<text x="289.5" y="300" font-size="12" fill="#666666" text-anchor="middle">손실 1% · 700kbps</text>
+<text x="16" y="324" font-size="10" fill="#666666" text-anchor="start">run-1797336728796 · n 6 · 평균 ±표준편차</text>
+<text x="420" y="24" font-size="15" fill="#191919" text-anchor="start" font-weight="600">② 좁은 대역폭: 지연을 늘린 설정을 찾아 뺐다</text>
+<text x="420" y="44" font-size="12" fill="#666666" text-anchor="start">congested(400kbps · 큐 300ms) · 낮을수록 좋음</text>
+<line x1="454" x2="784" y1="268" y2="268" stroke="#e6e6e6" stroke-width="1"/>
+<text x="448" y="272" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="454" x2="784" y1="230" y2="230" stroke="#e6e6e6" stroke-width="1"/>
+<text x="448" y="234" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="454" x2="784" y1="192" y2="192" stroke="#e6e6e6" stroke-width="1"/>
+<text x="448" y="196" font-size="11" fill="#666666" text-anchor="end">200</text>
+<line x1="454" x2="784" y1="154" y2="154" stroke="#e6e6e6" stroke-width="1"/>
+<text x="448" y="158" font-size="11" fill="#666666" text-anchor="end">300</text>
+<line x1="454" x2="784" y1="116" y2="116" stroke="#e6e6e6" stroke-width="1"/>
+<text x="448" y="120" font-size="11" fill="#666666" text-anchor="end">400</text>
+<line x1="454" x2="784" y1="78" y2="78" stroke="#e6e6e6" stroke-width="1"/>
+<text x="448" y="82" font-size="11" fill="#666666" text-anchor="end">500</text>
+<text x="420" y="64" font-size="11" fill="#666666" text-anchor="start">RTT ms</text>
+<path d="M492,268 V174.07897946859902 Q492,170.07897946859902 496,170.07897946859902 H512 Q516,170.07897946859902 516,174.07897946859902 V268 Z" fill="#9c9c9c"/>
+<line x1="504" x2="504" y1="167.6690693977506" y2="172.48888953944748" stroke="#444444" stroke-width="1"/>
+<line x1="500" x2="508" y1="167.6690693977506" y2="167.6690693977506" stroke="#444444" stroke-width="1"/>
+<text x="504" y="161.6690693977506" font-size="11" fill="#191919" text-anchor="middle">258</text>
+<text x="504" y="286" font-size="12" fill="#191919" text-anchor="middle">baseline</text>
+<text x="504" y="300" font-size="12" fill="#666666" text-anchor="middle">기본값</text>
+<path d="M572,268 V167.3760869565217 Q572,163.3760869565217 576,163.3760869565217 H592 Q596,163.3760869565217 596,167.3760869565217 V268 Z" fill="#257de0"/>
+<line x1="584" x2="584" y1="161.7897490385742" y2="164.96242487446924" stroke="#444444" stroke-width="1"/>
+<line x1="580" x2="588" y1="161.7897490385742" y2="161.7897490385742" stroke="#444444" stroke-width="1"/>
+<text x="584" y="155.7897490385742" font-size="11" fill="#191919" text-anchor="middle">275</text>
+<text x="584" y="286" font-size="12" fill="#191919" text-anchor="middle">RED+영상</text>
+<text x="584" y="300" font-size="12" fill="#666666" text-anchor="middle">우선순위 없음</text>
+<path d="M652,268 V152.9481027667984 Q652,148.9481027667984 656,148.9481027667984 H672 Q676,148.9481027667984 676,152.9481027667984 V268 Z" fill="#257de0"/>
+<line x1="664" x2="664" y1="147.33334553353694" y2="150.56286000005986" stroke="#444444" stroke-width="1"/>
+<line x1="660" x2="668" y1="147.33334553353694" y2="147.33334553353694" stroke="#444444" stroke-width="1"/>
+<text x="664" y="141.33334553353694" font-size="11" fill="#191919" text-anchor="middle" font-weight="600">313</text>
+<text x="664" y="286" font-size="12" fill="#191919" text-anchor="middle">우선순위만</text>
+<text x="664" y="300" font-size="12" fill="#666666" text-anchor="middle">→ 주범, 제거</text>
+<path d="M732,268 V118.20986956521742 Q732,114.20986956521742 736,114.20986956521742 H752 Q756,114.20986956521742 756,118.20986956521742 V268 Z" fill="#257de0"/>
+<line x1="744" x2="744" y1="95.70097835013672" y2="132.71876078029808" stroke="#444444" stroke-width="1"/>
+<line x1="740" x2="748" y1="95.70097835013672" y2="95.70097835013672" stroke="#444444" stroke-width="1"/>
+<text x="744" y="89.70097835013672" font-size="11" fill="#191919" text-anchor="middle">405</text>
+<text x="744" y="286" font-size="12" fill="#191919" text-anchor="middle">전부 켬</text>
+<text x="744" y="300" font-size="12" fill="#666666" text-anchor="middle">(첫 tuned)</text>
+<text x="420" y="324" font-size="10" fill="#666666" text-anchor="start">run-1797334944373 · n 6 · 평균 ±표준편차</text>
+<rect x="16" y="335" width="10" height="10" rx="2" fill="#9c9c9c"/>
+<text x="32" y="344" font-size="11" fill="#666666" text-anchor="start">baseline(브라우저 기본값)</text>
+<rect x="186" y="335" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="202" y="344" font-size="11" fill="#666666" text-anchor="start">설정 적용</text>
+</svg>

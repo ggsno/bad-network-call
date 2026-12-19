@@ -1,5 +1,10 @@
 // 신호 서버 + 정적 파일 + 지표 수집 + 네트워크 시나리오 전환.
 // 모든 미디어가 손상 프록시를 지나가도록, 피어가 보낸 ICE 후보의 포트를 프록시 포트로 바꿔서 상대에게 넘긴다.
+//
+// 길은 두 개다.
+// - 신호 경로: A ⇄ 이 서버(WebSocket) ⇄ B. SDP와 ICE 후보가 오간다. 손상 프록시를 지나지 않는다.
+// - 미디어 경로: A ⇄ impair.mjs(UDP) ⇄ B. STUN 연결 확인, DTLS, 영상·소리(SRTP)가 오간다. 손상은 여기에만 걸린다.
+// 후보를 그대로 넘기면 두 브라우저가 서로의 진짜 포트로 직접 보내서 프록시를 우회한다. 그래서 신호 경로에서 후보를 고친다.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,8 +17,11 @@ const LOG = path.join(import.meta.dirname, 'results', 'events.jsonl');
 const PROXY = process.env.PROXY !== '0'; // PROXY=0이면 후보를 그대로 넘김(실제 네트워크·netem 테스트용)
 
 let scenario = process.env.SCENARIO || 'clean';
+// 객체가 아니라 getter를 넘긴다. /api/scenario가 변수 scenario를 바꾸면 통화 중인 Link도 다음 패킷부터 새 조건을 쓴다.
 const cfg = () => SCENARIOS[scenario];
 const rooms = new Map(); // room -> { peers: {A, B}, proxy, ports }
+let auto = { seq: 0 };    // 자동 측정 회차: { room, mode, label, switchAt, done, seq }
+let autoPeerSeen = 0;     // 휴대폰 페이지가 마지막으로 회차를 물어본 시각
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 const server = http.createServer(async (req, res) => {
@@ -36,6 +44,21 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204).end();
     return;
   }
+  if (url.pathname === '/api/auto') {
+    // 휴대폰 자동 측정(bench/real-auto.mjs)의 지금 회차. 휴대폰 페이지(?auto=1)가 2초마다 읽고, 회차가 바뀌면 그 방으로 옮겨 간다.
+    // 쓰기(POST)는 이 기기의 스크립트만 한다. 터널(cloudflared)로 들어온 요청에는 cf-connecting-ip 헤더가 붙으므로 거절한다.
+    if (req.method === 'POST') {
+      if (req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for']) { res.writeHead(403).end(); return; }
+      let body = ''; for await (const c of req) body += c;
+      auto = { ...JSON.parse(body || '{}'), seq: auto.seq + 1 };
+      res.writeHead(204).end();
+      return;
+    }
+    if (url.searchParams.get('peer') === '1') autoPeerSeen = Date.now();
+    res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+      .end(JSON.stringify({ ...auto, peerSeenAgoMs: autoPeerSeen ? Date.now() - autoPeerSeen : null }));
+    return;
+  }
   if (url.pathname === '/api/proxy-stats') {
     const out = {};
     for (const [id, r] of rooms) if (r.proxy) out[id] = { AtoB: r.proxy.links.AtoB.stats, BtoA: r.proxy.links.BtoA.stats };
@@ -44,7 +67,8 @@ const server = http.createServer(async (req, res) => {
   }
   const file = path.join(PUBLIC, url.pathname === '/' ? 'index.html' : url.pathname);
   if (!file.startsWith(PUBLIC) || !fs.existsSync(file)) { res.writeHead(404).end(); return; }
-  res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
+  // no-store: 휴대폰이 예전 client.js를 캐시해 두고 쓰지 않도록
+  res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
   fs.createReadStream(file).pipe(res);
 });
 
@@ -90,8 +114,10 @@ wss.on('connection', (ws) => {
       const ufrag = c.parts[c.parts.indexOf('ufrag') + 1];
       if (c.protocol !== 'udp' || c.type !== 'host' || c.component !== '1' || c.ip.includes(':')) return;
       if (r.proxy.real[me] && r.proxy.real[me].ufrag === ufrag) return;
-      r.proxy.real[me] = { ip: c.ip, port: c.port, ufrag };
-      c.parts[5] = String(r.ports[me]); // 상대에게는 "나인 척하는" 프록시 포트를 알려준다
+      r.proxy.real[me] = { ip: c.ip, port: c.port, ufrag }; // 진짜 주소는 프록시가 전달할 때 쓰도록 기억한다
+      // 상대에게는 "나인 척하는" 프록시 포트를 알려준다. 예) A의 "... 192.168.0.10 54321 typ host"를 B는 "... 5000 typ host"로 받는다.
+      // IP는 그대로 둔다. 브라우저 둘과 프록시(0.0.0.0에서 대기)가 같은 기기에 있어서 가능하다. 기기가 나뉘면 IP도 바꿔야 한다.
+      c.parts[5] = String(r.ports[me]);
       msg.candidate = { ...msg.candidate, candidate: 'candidate:' + c.parts.join(' ') };
     }
     send(other, msg);

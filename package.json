@@ -1,10 +1,10 @@
 {
   "name": "bad-network-call",
   "version": "1.0.0",
-  "description": "",
+  "description": "나쁜 네트워크를 재현해 1:1 WebRTC 통화 품질 개선을 측정하는 실험 환경",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test 'test/*.test.mjs'",
     "start": "node server.mjs",
     "bench": "node bench/run.mjs",
     "report": "node bench/report.mjs"
